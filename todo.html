@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>todoアプリ</title>
+ <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+ <header id="header" class="header">
+  <h1 class="site-title"><a href="index.html"><img src="img/logo.svg" alt="Profile"></a></h1>
+  <nav>
+   <ul>
+    <li><a href="index.html#myProfile">myProfile</a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#works">works</a></li>
+   </ul>
+  </nav>
+ </header>
+
+ <main>
+  <h2 class="page-title">todoアプリ</h2>
+
+  <div class="github-link-container">
+   <a href="https://github.com/ak-work-web/webapp" target="_blank" rel="noopener noreferrer" class="github-link-button">
+    GitHubのリンクはこちら
+   </a>
+  </div>
+  <section class="section-container">
+   <h2>どんな仕様か</h2>
+   <p>ユーザーごとにtodoリストを登録・更新・削除して管理できる。</p>
+  </section>
+
+  <section class="section-container">
+   <div class="video-container">
+    <video src="video/todo-demo.mp4" autoplay loop muted playsinline controls></video>
+    <video src="video/todo-user-demo.mp4" autoplay loop muted playsinline controls></video>
+   </div>
+  </section>
+
+  <section class="section-container">
+   <h2>自分のどんな知識が役に立ったか</h2>
+   <ul class="knowledge-list">
+    <li>
+     <h3>Java (Java SE 11 Silver)</h3>
+     <p>Entity クラスや Form クラスにおけるオブジェクト指向に基づいた設計、および Spring のバリデーションアノテーション（@NotBlank, @Size）を活用した堅牢な入力チェック処理の実装に活かせました。
+     </p>
+    </li>
+    <li>
+     <h3>SQL・データベース正規化 (ORACLE MASTER Bronze)</h3>
+     <p>データ不整合を防ぐ正規化の原則に従い、todos テーブルと authentications テーブルを user_id で INNER JOIN して必要なデータを正しく抽出する SQL クエリの設計・検証に役立ちました。
+     </p>
+    </li>
+    <li>
+     <h3>Git / GitHub バージョン管理</h3>
+     <p>機能ごとのブランチ切り分け（feature/user-signup）、適切な粒度でのコミット、および第三者が理解しやすいプルリクエストの作成手順の実践に役立ちました。</p>
+    </li>
+   </ul>
+  </section>
+
+  <section class="section-container">
+   <h2>どこに苦労してどんな工夫をしたか</h2>
+   <ul class="difficulty-list">
+    <li>
+     <h3>苦労した点</h3>
+     <p>
+      DB（schema.sql/data.sql）からMyBatis、Java（Entity/Security）、Thymeleafに至る複数レイヤーを一貫して実装する際、
+      <br>データフロー全体（DB〜Controller〜画面表示）での型不一致やXML構文不備に起因するアプリ起動エラーや認証エラー（status=999）が発生し、原因の切り分けに苦労しました。
+     </p>
+    </li>
+    <li>
+     <h3>工夫した点</h3>
+     <p>
+      Spring Bootが出力するスタックトレースを根本原因（Cause by）まで辿ることで、MyBatis（AuthenticationMapper.xml）等の設定不備をピンポイントで特定・修正しました。<br>
+      また、リクエストから画面描画に至るデータの伝播経路を把握した上で、Controller層では Spring MVC の <code>@ModelAttribute</code>
+      による自動バインド仕様を活用し、安全なデータ連携設計を徹底しました。
+     </p>
+    </li>
+   </ul>
+  </section>
+
+  <section class="section-container">
+   <h2>課題は何か、どうしていくか</h2>
+   <ul class="challenge-list">
+    <li>
+     <h3>課題</h3>
+     <p>Spring Security を用いたロール別（ROLE_ADMIN / ROLE_USER）のアクセス制御において、設定ファイルの定義だけでなく管理者専用画面の実装および機能制限の明確な適用が完了していない点です。
+     </p>
+    </li>
+    <li>
+     <h3>今後の展望</h3>
+     <p>管理者権限を持つユーザー用の管理ダッシュボードを作成し、認可制御の動作テストを完了させます。また、検証済みの JOIN クエリを画面に反映し、ToDo一覧上での作成者表示機能を強化します。</p>
+    </li>
+   </ul>
+  </section>
+ </main>
+
+ <footer>
+  <p>&copy; 2026 ポートフォリオ</p>
+ </footer>
+</body>
+
+</html>

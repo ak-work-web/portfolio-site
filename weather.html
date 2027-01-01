@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>お天気アプリ - 詳細</title>
+ <link rel="stylesheet" href="css/weather.css">
+</head>
+
+<body>
+ <header id="header" class="header">
+  <h1 class="site-title"><a href="index.html"><img src="img/logo.svg" alt="Profile"></a></h1>
+  <nav>
+   <ul>
+    <li><a href="index.html#myProfile">myProfile</a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#works">works</a></li>
+   </ul>
+  </nav>
+ </header>
+
+ <main>
+  <h2 class="page-title">お天気アプリ</h2>
+
+  <div class="github-link-container">
+   <a href="https://github.com/ak-work-web/WeatherApp" target="_blank" rel="noopener noreferrer" class="github-link-button">
+    GitHubのリンクはこちら
+   </a>
+  </div>
+
+  <section class="section-container">
+   <h2>どんな仕様か</h2>
+   <ul class="spec-list">
+    <li><strong>都市名で天気情報を表示</strong>: 都市名を入力してボタンを押すと、その都市の天気、気温、湿度、風速、天気の状態（例: Sunny）が表示されます。</li>
+    <li><strong>デフォルト表示</strong>: アプリを起動すると、最初に「Mumbai」の天気情報が表示されます。</li>
+   </ul>
+  </section>
+
+  <section class="section-container">
+   <h2>自分のどんな知識が役に立ったか</h2>
+   <ul class="knowledge-list">
+    <li>
+     <h3>画面の作り方</h3>
+     <p>アプリの画面を作るために、**XML**というファイルを使って文字やボタンを配置する知識が役に立ちました。</p>
+    </li>
+    <li>
+     <h3>画面とデータをつなぐ役割</h3>
+     <p>画面と、APIから取ってきたデータをうまくつなぐために、**MVVM**というやり方でコードを分けて書く方法を使いました。</p>
+    </li>
+    <li>
+     <h3>インターネットからデータを取ってくる方法</h3>
+     <p>インターネット上にある天気情報を取るために、**API**という仕組みを使ってデータを取得する方法を学びました。</p>
+    </li>
+   </ul>
+  </section>
+
+  <section class="section-container">
+   <h2>どこに苦労してどんな工夫をしたか</h2>
+   <ul class="difficulty-list">
+    <li>
+     <h3>アプリが固まらないようにする</h3>
+     <p>インターネットからデータを取ってくるのに少し時間がかかるので、その間に画面が固まらないように工夫しました。</p>
+    </li>
+    <li>
+     <h3>アイコンを切り替える</h3>
+     <p>天気情報によって、晴れや曇りのアイコンを自動で切り替えるのに少し苦労しましたが、`getResources()`という機能を使って解決しました。</p>
+    </li>
+   </ul>
+  </section>
+
+  <section class="section-container">
+   <h2>課題は何か、どうしていくか</h2>
+   <ul class="challenge-list">
+    <li>
+     <h3>もっとわかりやすいエラー表示</h3>
+     <p>今はエラーが起きても画面に何も表示されないので、「都市が見つかりません」などのメッセージが出るように直したいです。</p>
+    </li>
+    <li>
+     <h3>機能の追加</h3>
+     <p>GPSを使って今いる場所の天気が自動でわかるようにしたり、最高気温なども表示したりしたいです。</p>
+    </li>
+   </ul>
+  </section>
+ </main>
+
+ <footer>
+  <p>&copy; 2025 ポートフォリオ</p>
+ </footer>
+</body>
+
+</html>
